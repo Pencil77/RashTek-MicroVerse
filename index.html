@@ -201,5 +201,56 @@
         addEventListener('hashchange', apply);
         apply();
     </script>
+    <script>
+        // Keep the home catalog in sync with the folder index pages, which CI
+        // regenerates automatically whenever a game or app is added.
+        (function () {
+            var sources = [
+                { folder: 'Micro_Games', tab: 'games' },
+                { folder: 'Micro_Apps', tab: 'apps' }
+            ];
+            function fixIcon(img) {
+                img.addEventListener('error', function () {
+                    var s = document.createElement('span');
+                    s.className = 'emoji';
+                    s.textContent = img.dataset.emoji || '🎮';
+                    img.replaceWith(s);
+                }, { once: true });
+            }
+            sources.forEach(function (src) {
+                fetch(src.folder + '/index.html', { cache: 'no-cache' })
+                    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+                    .then(function (htmlText) {
+                        var doc = new DOMParser().parseFromString(htmlText, 'text/html');
+                        var cards = doc.querySelectorAll('.grid .app-card');
+                        var section = document.querySelector('section[data-tab="' + src.tab + '"]');
+                        if (!section || !cards.length) return;
+                        var grid = section.querySelector('.grid');
+                        grid.innerHTML = '';
+                        cards.forEach(function (card) {
+                            var a = document.importNode(card, true);
+                            var href = a.getAttribute('href') || '';
+                            if (href && !/^(https?:)?\/\//.test(href) && href.charAt(0) !== '#') {
+                                a.setAttribute('href', src.folder + '/' + href);
+                            }
+                            a.querySelectorAll('img').forEach(function (img) {
+                                var s = img.getAttribute('src') || '';
+                                if (s && !/^(https?:)?\/\//.test(s) && s.indexOf('data:') !== 0) {
+                                    img.setAttribute('src', src.folder + '/' + s);
+                                }
+                                fixIcon(img);
+                            });
+                            grid.appendChild(a);
+                        });
+                        var n = cards.length;
+                        var count = document.querySelector('.tab[data-tab="' + src.tab + '"] .count');
+                        if (count) count.textContent = n;
+                        var tagline = section.querySelector('.tagline');
+                        if (tagline) tagline.textContent = tagline.textContent.replace(/^\d+ item\(s\)/, n + ' item(s)');
+                    })
+                    .catch(function () { /* keep the static cards */ });
+            });
+        })();
+    </script>
 </body>
 </html>
