@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Wink Murder</title>
+<style>
+  :root{
+    --bg:#EAF6FF;
+    --bg2:#FFF3D9;
+    --surface:#FFFFFF;
+    --surface2:#F2F8FF;
+    --ink:#1C2B3A;
+    --ink2:#4A5B6E;
+    --ink3:#718697;
+    --line:#D8E6F2;
+    --line2:#AECBDE;
+    --accent:#F97316;
+    --accent-ink:#C2410C;
+    --accent-bg:#FFEDD5;
+    --red:#E11D48;
+    --red-bg:#FFF1F2;
+    --red-line:#FECDD3;
+    --blue:#0284C7;
+    --blue-bg:#F0F9FF;
+    --blue-line:#BAE6FD;
+    --teal:#0D9488;
+    --green:#16A34A;
+    --green-bg:#F0FDF4;
+    --green-line:#BBF7D0;
+    --btn:#F97316;
+    --btn-ink:#FFFFFF;
+    --shadow:0 10px 24px rgba(28,43,58,.08), 0 2px 6px rgba(28,43,58,.05);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0C1B2E;
+      --bg2:#12263D;
+      --surface:#16293F;
+      --surface2:#1C324E;
+      --ink:#F4F9FF;
+      --ink2:#B9CBDC;
+      --ink3:#8CA5BB;
+      --line:#27435F;
+      --line2:#3A5A7D;
+      --accent:#FB923C;
+      --accent-ink:#FDBA74;
+      --accent-bg:#3A2410;
+      --red:#FB7185;
+      --red-bg:#3A1622;
+      --red-line:#6B2436;
+      --blue:#38BDF8;
+      --blue-bg:#0F2C44;
+      --blue-line:#1E4E6E;
+      --teal:#2DD4BF;
+      --green:#4ADE80;
+      --green-bg:#123324;
+      --green-line:#1E5638;
+      --btn:#FB923C;
+      --btn-ink:#231303;
+      --shadow:0 10px 24px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Archivo", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background:
+      radial-gradient(700px 380px at 12% -5%, rgba(249,115,22,.10), transparent 55%),
+      radial-gradient(700px 420px at 95% 0%, rgba(2,132,199,.10), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    color:var(--ink);
+    min-height:100dvh;
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  button{font:inherit; cursor:pointer}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  @media(min-width:640px){.wrap{padding:32px 20px 56px}}
+
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace; letter-spacing:.06em; text-transform:uppercase; font-size:.72rem; font-weight:600}
+  h1,h2{font-family:"Baloo 2","Archivo",sans-serif}
+  .primary,.secondary{font-family:"Baloo 2","Archivo",sans-serif; letter-spacing:.01em}
+
+  /* ---------- Header intro ---------- */
+  .intro{margin:6px 2px 18px}
+  .stamp{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1.5px solid var(--ink); border-radius:6px; padding:6px 10px;
+    transform:rotate(-1.2deg); background:var(--surface);
+  }
+  .stamp .dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+  .intro h1{font-size:clamp(2.4rem,9vw,3.6rem);line-height:.92;letter-spacing:-.03em;font-weight:900;margin:14px 0 10px}
+  .intro h1 span{display:block;color:var(--accent)}
+  .intro p{margin:0;color:var(--ink2);font-size:1.02rem;line-height:1.55;max-width:52ch}
+  .intro p strong{color:var(--ink)}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card-pad{padding:20px}
+  @media(min-width:640px){.card-pad{padding:26px}}
+
+  /* How it works */
+  .how{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:16px;overflow:hidden}
+  @media(min-width:560px){.how{grid-template-columns:1fr 1fr 1fr}}
+  .how-item{padding:16px 18px;border-top:1px solid var(--line)}
+  .how-item:first-child{border-top:none}
+  @media(min-width:560px){.how-item{border-top:none;border-left:1px solid var(--line)}.how-item:first-child{border-left:none}}
+  .how-num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.78rem;color:var(--accent);margin-bottom:6px}
+  .how-item h3{margin:0 0 4px;font-size:.95rem;line-height:1.25}
+  .how-item p{margin:0;font-size:.88rem;line-height:1.45;color:var(--ink2)}
+
+  /* Setup */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .section-head h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+  .hint{color:var(--ink2);font-size:.92rem;line-height:1.5;margin:0 0 16px}
+  .players{display:flex;flex-direction:column;gap:10px}
+  .player-row{display:flex;gap:8px;align-items:center}
+  .player-num{
+    width:36px;height:44px;flex:none;display:grid;place-items:center;
+    font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--ink3);
+    background:var(--surface2);border:1px solid var(--line);border-radius:10px;
+  }
+  .player-row input{
+    flex:1;min-width:0;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);
+    background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;outline:none;
+  }
+  .player-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+  .player-row input::placeholder{color:var(--ink3)}
+  .remove-btn{
+    width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface2);color:var(--ink2);font-size:1.25rem;line-height:1;display:grid;place-items:center;
+  }
+  .remove-btn:disabled{opacity:.35;cursor:not-allowed}
+  .add-btn{
+    margin-top:12px;width:100%;min-height:48px;border-radius:12px;border:1.5px dashed var(--line2);
+    background:transparent;color:var(--ink);font-weight:700;font-size:.95rem;
+  }
+  .add-btn:disabled{opacity:.4;cursor:not-allowed}
+  .error{
+    display:none;margin-top:12px;padding:11px 13px;border-radius:10px;
+    background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);font-size:.9rem;line-height:1.45;font-weight:600;
+  }
+  .error.show{display:block}
+
+  .mix{
+    margin-top:18px;padding:14px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  }
+  .mix-label{width:100%;color:var(--ink3);margin-bottom:2px}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;font-size:.86rem;font-weight:700;border:1px solid var(--line);background:var(--surface)}
+  .pill i{width:9px;height:9px;border-radius:50%;flex:none}
+  .pill.killer i{background:var(--red)} .pill.detective i{background:var(--blue)} .pill.townsperson i{background:var(--teal)}
+
+  .primary{
+    width:100%;min-height:56px;margin-top:16px;border:none;border-radius:14px;
+    background:var(--btn);color:var(--btn-ink);font-weight:800;font-size:1.02rem;letter-spacing:-.01em;
+    padding:14px 18px;
+  }
+  .primary:disabled{opacity:.38;cursor:not-allowed}
+  .primary:active{transform:scale(.99)}
+  .secondary{
+    width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line2);
+    background:var(--surface);color:var(--ink);font-weight:700;font-size:.98rem;padding:12px 16px;
+  }
+  .note{margin:14px 4px 0;color:var(--ink2);font-size:.88rem;line-height:1.55;text-align:center}
+  .note strong{color:var(--ink)}
+
+  /* ---------- Pass / peek ---------- */
+  .screen{display:none}
+  .screen.active{display:block;animation:in .28s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.screen.active{animation:none} *{scroll-behavior:auto!important}}
+
+  .progress{margin:4px 2px 14px}
+  .progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}
+  .progress-top .mono{color:var(--ink2)}
+  .dots{display:flex;gap:6px;flex-wrap:wrap}
+  .dots span{height:8px;flex:1;min-width:14px;border-radius:999px;background:var(--line2);opacity:.55}
+  .dots span.done{background:var(--green);opacity:1}
+  .dots span.now{background:var(--accent);opacity:1}
+
+  .handover{padding:24px 22px 26px}
+  .handover-main{text-align:center}
+  .shield{
+    width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
+    background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);
+  }
+  .handover .mono{color:var(--accent-ink)}
+  .handover h2{font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.05;letter-spacing:-.03em;margin:10px 0 10px;font-weight:900}
+  .handover p{margin:0 auto;color:var(--ink2);line-height:1.55;max-width:40ch;font-size:.98rem}
+  .handover .primary{margin-top:22px}
+  .privacy-line{margin-top:14px;font-size:.84rem;color:var(--ink3);line-height:1.5}
+
+  /* Status list: who is shown & vanished, who is next (never the roles) */
+  .status-box{text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:14px 15px;margin-bottom:22px}
+  .status-box .mono{color:var(--ink3);display:block;margin-bottom:10px}
+  .status-box .prev-line{margin:0 0 12px;font-size:.93rem;line-height:1.5;color:var(--ink2)}
+  .status-box .prev-line strong{color:var(--green)}
+  .status-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .status-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.93rem}
+  .status-list .nm{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chip{flex:none;padding:5px 9px;border-radius:999px;font-size:.74rem;font-weight:800;border:1px solid var(--line);white-space:nowrap}
+  .chip.done{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+  .chip.next{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent)}
+  .chip.wait{background:var(--surface);color:var(--ink3)}
+  .warn-box{display:none;margin-bottom:18px;padding:15px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-line);text-align:left}
+  .warn-box.show{display:block}
+  .warn-box strong{display:block;color:var(--red);margin-bottom:5px;font-size:1rem}
+  .warn-box p{margin:0 0 12px;color:var(--ink);font-size:.92rem;line-height:1.5;max-width:none}
+  .warn-box .secondary{background:var(--surface)}
+
+  .peek{text-align:center;padding:26px 20px 24px}
+  .peek h2{margin:8px 0 6px;font-size:1.55rem;letter-spacing:-.02em;line-height:1.15}
+  .peek .sub{color:var(--ink2);line-height:1.55;margin:0 auto 18px;max-width:42ch;font-size:.95rem}
+  .reveal-zone{
+    border-radius:16px;border:1.5px solid var(--line);background:var(--surface2);
+    min-height:232px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    padding:24px 16px;
+  }
+  .reveal-zone.sealed{border-style:dashed;border-color:var(--line2)}
+  .phase{display:none;width:100%}
+  .phase.show{display:block;animation:in .25s ease both}
+  .sealed-title{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+  .sealed-sub{font-size:.9rem;color:var(--ink2);line-height:1.45;max-width:32ch;margin:0 auto}
+  .role-reveal{width:100%}
+  .role-word{font-size:clamp(2.2rem,10vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1;margin:6px 0 8px}
+  .role-desc{color:var(--ink2);line-height:1.55;max-width:36ch;margin:0 auto;font-size:.96rem}
+  .role-tag{display:inline-block;padding:6px 10px;border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--line)}
+  .role-card-killer .role-word{color:var(--red)} .role-card-killer .role-tag{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+  .role-card-detective .role-word{color:var(--blue)} .role-card-detective .role-tag{background:var(--blue-bg);border-color:var(--blue-line);color:var(--blue)}
+  .role-card-townsperson .role-word{color:var(--teal)} .role-card-townsperson .role-tag{background:var(--surface);border-color:var(--teal);color:var(--teal)}
+  .gone-check{
+    width:56px;height:56px;margin:0 auto 12px;border-radius:50%;
+    background:var(--green-bg);border:1px solid var(--green-line);color:var(--green);display:grid;place-items:center;
+  }
+  .gone-msg strong{display:block;font-size:1.2rem;margin-bottom:6px;letter-spacing:-.01em}
+  .gone-msg span{display:block;color:var(--ink2);font-size:.93rem;line-height:1.55;max-width:38ch;margin:0 auto}
+  .gone-warn{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);font-size:.9rem;line-height:1.5;font-weight:600}
+  .gone-warn.show{display:block}
+  .peek .primary{margin-top:18px;display:none}
+  .peek .primary.show{display:block}
+  .peek .secondary{margin-top:10px;display:none}
+  .peek .secondary.show{display:block}
+  .pass-log{margin:0 0 20px;text-align:left}
+  .pass-log .mono{color:var(--ink3);display:block;margin-bottom:10px}
+
+  /* ---------- Playing ---------- */
+  .playing{padding:26px 22px}
+  .playing h2{font-size:clamp(1.7rem,6.5vw,2.2rem);letter-spacing:-.03em;line-height:1.05;margin:10px 0 10px;font-weight:900}
+  .playing>p{color:var(--ink2);line-height:1.6;margin:0 0 18px}
+  .rules{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .rules li{display:flex;gap:12px;padding:14px 15px;background:var(--surface);border-top:1px solid var(--line);font-size:.94rem;line-height:1.5;color:var(--ink2)}
+  .rules li:first-child{border-top:none}
+  .rules li strong{color:var(--ink)}
+  .rules .r-ico{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:1rem}
+  .stack{display:flex;flex-direction:column;gap:10px}
+  .danger-zone{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .danger-zone p{font-size:.88rem;color:var(--ink3);line-height:1.5;margin:0 0 10px;text-align:center}
+  .text-btn{
+    width:100%;min-height:48px;background:none;border:none;color:var(--red);font-weight:800;font-size:.96rem;padding:10px;
+  }
+  .confirm-box{display:none;margin-top:10px;padding:16px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-line);text-align:center}
+  .confirm-box.show{display:block}
+  .confirm-box p{color:var(--ink);font-weight:700;margin:0 0 12px;line-height:1.45}
+  .confirm-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .confirm-row button{min-height:48px;border-radius:11px;font-weight:800;padding:10px}
+  .btn-cancel{background:var(--surface);border:1px solid var(--line2);color:var(--ink)}
+  .btn-yes{background:var(--red);border:1px solid var(--red);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-yes{color:#14181D;background:#F87171;border-color:#F87171}}
+
+  /* Reveal list */
+  .reveal-list{list-style:none;margin:16px 0 0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .reveal-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border-top:1px solid var(--line);background:var(--surface)}
+  .reveal-list li:first-child{border-top:none}
+  .reveal-list .nm{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .badge{flex:none;padding:6px 10px;border-radius:999px;font-size:.8rem;font-weight:800;border:1px solid var(--line)}
+  .badge.killer{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+  .badge.detective{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-line)}
+  .badge.townsperson{background:var(--surface2);color:var(--teal);border-color:var(--teal)}
+
+  footer{margin-top:22px;text-align:center;color:var(--ink3);font-size:.82rem;line-height:1.6;padding:0 10px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="index.html" style="display:inline-block;margin:0 0 14px;color:var(--ink3);text-decoration:none;font-size:.85rem;font-weight:600">&larr; Back to Games</a>
+
+  <!-- ================= SETUP ================= -->
+  <section id="screen-setup" class="screen active">
+    <div class="intro">
+      <div class="stamp"><span class="dot"></span><span class="mono">One phone · Pass &amp; play · No chits</span></div>
+      <h1>Wink <span>Murder</span></h1>
+      <p>The circle game, without the paper chits. <strong>One Killer winks, one Detective hunts, everyone else watches.</strong> Enter every player, pass this one phone around, and each person gets exactly one private look at their role — then it vanishes for good.</p>
+    </div>
+
+    <div class="card how" aria-label="How it works">
+      <div class="how-item">
+        <div class="how-num">01</div>
+        <h3>Add everyone</h3>
+        <p>Type the names of everyone sitting in the circle.</p>
+      </div>
+      <div class="how-item">
+        <div class="how-num">02</div>
+        <h3>Reveal, remember, vanish</h3>
+        <p>Each player taps Reveal, reads their role, then taps “I remembered it” — and the role vanishes for good. The next screen confirms it's gone before the next player starts.</p>
+      </div>
+      <div class="how-item">
+        <div class="how-num">03</div>
+        <h3>Phone down, eyes up</h3>
+        <p>Put the phone face-down in the middle. The Killer starts winking. The Detective starts watching.</p>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="section-head">
+        <h2>Who's playing?</h2>
+        <span class="mono" id="playerCountLabel" style="color:var(--ink3)">4 players</span>
+      </div>
+      <p class="hint">You need at least 4 people — 1 Killer, 1 Detective, and at least 2 Townspeople. Names stay in the order you'll pass the phone around the circle.</p>
+
+      <div class="players" id="playersList"></div>
+      <button type="button" class="add-btn" id="addPlayerBtn">+ Add a player</button>
+      <div class="error" id="setupError" role="alert"></div>
+
+      <div class="mix" aria-live="polite">
+        <span class="mix-label mono">Roles in this game</span>
+        <span class="pill killer"><i></i>1 × Killer</span>
+        <span class="pill detective"><i></i>1 × Detective</span>
+        <span class="pill townsperson"><i></i><span id="townspersonCount">2 × Townspeople</span></span>
+      </div>
+
+      <button type="button" class="primary" id="startBtn">Shuffle roles &amp; start passing →</button>
+      <p class="note">Roles are shuffled secretly. During the pass you'll only ever see <strong>who has finished — never what their role was</strong>. Each handover screen shows the previous player's role as shown &amp; vanished, and who's next.</p>
+    </div>
+
+    <footer>Built for one phone in the middle of a circle — so there's no side chat, no screenshots list, and nothing to cheat with.</footer>
+  </section>
+
+  <!-- ================= HANDOVER ================= -->
+  <section id="screen-handover" class="screen">
+    <div class="progress">
+      <div class="progress-top">
+        <span class="mono" id="handoverStep">Player 1 of 5</span>
+        <span class="mono" style="color:var(--ink3)">Keep it private</span>
+      </div>
+      <div class="dots" id="handoverDots"></div>
+    </div>
+    <div class="card handover">
+      <div class="status-box" id="handoverStatusBox">
+        <span class="mono" id="handoverStatusTitle">No roles shown yet</span>
+        <p class="prev-line" id="handoverPrevLine"></p>
+        <ul class="status-list" id="handoverStatusList"></ul>
+      </div>
+
+      <div class="warn-box" id="handoverWarn" role="alert">
+        <strong id="handoverWarnTitle">This role was already revealed</strong>
+        <p id="handoverWarnText"></p>
+        <button type="button" class="secondary" id="handoverRestartBtn">Restart the round with new roles</button>
+      </div>
+
+      <div class="handover-main" id="handoverMain">
+        <div class="shield" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+        </div>
+        <div class="mono">Next role — pass the phone to</div>
+        <h2 id="handoverName">—</h2>
+        <p>Hand it over now — everyone else, look away. Only this player should tap the button below. The next screen is where their role is revealed.</p>
+        <button type="button" class="primary" id="handoverBtn">I'm ready — continue to my role</button>
+        <p class="privacy-line">There's no back button, and no way forward or backward to anyone else's role. <strong>Check the list above:</strong> if your name is already marked “Shown &amp; vanished” but you never looked, someone peeked at your role — tell the group and restart the round.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PEEK ================= -->
+  <section id="screen-peek" class="screen">
+    <div class="progress">
+      <div class="progress-top">
+        <span class="mono" id="peekStep">Player 1 of 5</span>
+        <span class="mono" style="color:var(--red)">One look only</span>
+      </div>
+      <div class="dots" id="peekDots"></div>
+    </div>
+    <div class="card peek">
+      <div class="mono" style="color:var(--accent-ink)">For your eyes only</div>
+      <h2 id="peekName">—</h2>
+      <p class="sub">Tap <strong>Reveal</strong> to see your role. Read it, remember it, then tap <strong>“I remembered it”</strong> — your role vanishes for good. You can't open it again, and there's no way back.</p>
+
+      <div class="reveal-zone sealed" id="revealZone">
+        <div class="phase show" id="phaseSealed">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink3)"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <div class="sealed-title">Your role is sealed</div>
+          <p class="sealed-sub">Nobody has seen it yet — not even the host. It opens exactly once, when you tap Reveal.</p>
+        </div>
+        <div class="phase" id="phaseRole">
+          <div class="role-reveal" id="roleReveal"></div>
+        </div>
+        <div class="phase gone-msg" id="phaseGone">
+          <div class="gone-check" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          </div>
+          <strong id="goneTitle">Shown — and vanished</strong>
+          <span id="goneText">This role was shown once and has now vanished. It can't be opened again.</span>
+          <div class="gone-warn" id="goneWarn">If you're reading this but you did <u>not</u> just reveal this role yourself, someone else opened it before you. Tell the group and restart the round with new roles.</div>
+        </div>
+      </div>
+
+      <button type="button" class="primary show" id="roleRevealBtn">Reveal my role</button>
+      <button type="button" class="primary" id="memorisedBtn">I remembered it — vanish my role</button>
+      <button type="button" class="primary" id="passBtn">Pass the phone on →</button>
+      <button type="button" class="secondary" id="peekRestartBtn">Restart the round with new roles</button>
+    </div>
+  </section>
+
+  <!-- ================= PLAYING ================= -->
+  <section id="screen-playing" class="screen">
+    <div class="card playing">
+      <div class="mono" style="color:var(--accent-ink)">All roles are out</div>
+      <h2>Phone face-down.<br>Eyes up.</h2>
+      <p>Everyone knows their role and nobody else's. Put this phone face-down in the centre and start the circle game:</p>
+      <ul class="rules">
+        <li><span class="r-ico" aria-hidden="true">😉</span><div><strong>The Killer</strong> eliminates Townspeople by catching their eye and winking — without being seen.</div></li>
+        <li><span class="r-ico" aria-hidden="true">🕵️</span><div><strong>The Detective</strong> watches every face. When they're sure, they accuse one player of being the Killer.</div></li>
+        <li><span class="r-ico" aria-hidden="true">💀</span><div><strong>If you're winked at,</strong> you're out — count to five silently, then announce it and sit out.</div></li>
+        <li><span class="r-ico" aria-hidden="true">🏆</span><div><strong>Detective wins</strong> by accusing the real Killer. <strong>Killer wins</strong> if the accusation is wrong, or only the Detective is left.</div></li>
+      </ul>
+
+      <div class="pass-log">
+        <span class="mono">Pass log — one look each, every role vanished</span>
+        <ul class="status-list" id="passLog"></ul>
+      </div>
+
+      <div class="stack">
+        <button type="button" class="primary" id="newRoundBtn" style="margin-top:0">↻ &nbsp;New round — same players, new roles</button>
+        <button type="button" class="secondary" id="editPlayersBtn">Change players</button>
+      </div>
+
+      <div class="danger-zone">
+        <p>Only open this when the round is truly finished — it shows everyone's role.</p>
+        <button type="button" class="text-btn" id="revealBtn">Game over — reveal all roles</button>
+        <div class="confirm-box" id="confirmBox">
+          <p>Is the round really over? This will show every player's role to everyone.</p>
+          <div class="confirm-row">
+            <button type="button" class="btn-cancel" id="confirmCancel">Not yet</button>
+            <button type="button" class="btn-yes" id="confirmYes">Yes, reveal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVEAL ================= -->
+  <section id="screen-reveal" class="screen">
+    <div class="card card-pad">
+      <div class="mono" style="color:var(--accent-ink)">Round over · The truth</div>
+      <h2 style="margin:10px 0 4px;font-size:1.7rem;letter-spacing:-.02em">Who was who</h2>
+      <p class="hint" style="margin-bottom:4px">Just like turning over your chits at the end.</p>
+      <ul class="reveal-list" id="revealList"></ul>
+      <div class="stack" style="margin-top:18px">
+        <button type="button" class="primary" id="revealNewRoundBtn" style="margin-top:0">↻ &nbsp;New round — same players</button>
+        <button type="button" class="secondary" id="revealEditBtn">Change players</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MIN_PLAYERS = 4;
+  var MAX_PLAYERS = 12;
+
+  var ROLE_INFO = {
+    Killer: {
+      label: "The Killer",
+      desc: "Wink at Townspeople to knock them out — one wink, one player. Don't let the Detective catch the wink.",
+      cls: "role-card-killer",
+      badge: "killer"
+    },
+    Detective: {
+      label: "The Detective",
+      desc: "Watch every face in the circle. When you're sure who the Killer is, say it out loud and accuse them.",
+      cls: "role-card-detective",
+      badge: "detective"
+    },
+    Townsperson: {
+      label: "Townsperson",
+      desc: "Stay alert, watch for winks, and help the Detective spot the Killer. If you get winked at — you're out.",
+      cls: "role-card-townsperson",
+      badge: "townsperson"
+    }
+  };
+
+  var state = {
+    players: [],       // names in pass order
+    assignments: [],   // [{name, role, status}] status: waiting -> revealed -> vanished
+    current: 0
+  };
+
+  // ---------- Persistence: survive a reload mid-game ----------
+  // The whole game lives on this one phone, so the in-progress state is
+  // saved on this device (localStorage) after every step and restored
+  // on load. A role that was on screen when the page went away is never
+  // re-shown — restoring treats it as shown & vanished (see restore).
+  var STORAGE_KEY = "wink-murder-state-v1";
+  var currentScreen = "setup";
+  var peekPhase = "sealed";   // sealed -> role -> gone
+  var peekTampered = false;   // current role was opened before its owner got the phone
+  var saveEnabled = false;    // stays off until the initial restore attempt is done
+
+  function saveState(){
+    if(!saveEnabled) return;
+    try{
+      var data = {
+        v: 1,
+        screen: currentScreen,
+        peekPhase: peekPhase,
+        peekTampered: peekTampered,
+        draftNames: currentScreen === "setup" ? getNames() : state.players.slice(),
+        players: state.players.slice(),
+        assignments: state.assignments,
+        current: state.current
+      };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }catch(e){ /* storage unavailable (private mode, quota) — game still works in-memory */ }
+  }
+  function loadSaved(){
+    try{
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if(!raw) return null;
+      var data = JSON.parse(raw);
+      if(!data || data.v !== 1) return null;
+      return data;
+    }catch(e){ return null; }
+  }
+  function isValidSavedGame(data){
+    if(!data || !Array.isArray(data.players) || !Array.isArray(data.assignments)) return false;
+    if(data.players.length < MIN_PLAYERS || data.players.length > MAX_PLAYERS) return false;
+    if(data.assignments.length !== data.players.length) return false;
+    if(typeof data.current !== "number" || data.current < 0 || data.current > data.players.length) return false;
+    // current only reaches players.length once the pass is complete (playing / reveal screens)
+    if(data.current === data.players.length && data.screen !== "playing" && data.screen !== "reveal") return false;
+    for(var i=0;i<data.assignments.length;i++){
+      var a = data.assignments[i];
+      if(!a || typeof a.name !== "string" || !ROLE_INFO[a.role]) return false;
+      if(a.status !== "waiting" && a.status !== "revealed" && a.status !== "vanished") return false;
+      if(a.name !== data.players[i]) return false;
+    }
+    return true;
+  }
+
+  // ---------- DOM ----------
+  function $(id){ return document.getElementById(id); }
+  var screens = {
+    setup: $("screen-setup"),
+    handover: $("screen-handover"),
+    peek: $("screen-peek"),
+    playing: $("screen-playing"),
+    reveal: $("screen-reveal")
+  };
+  function show(name){
+    currentScreen = name;
+    Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("active", k===name); });
+    window.scrollTo(0,0);
+    saveState();
+  }
+
+  // ---------- Setup: player rows ----------
+  var playersList = $("playersList");
+  var addBtn = $("addPlayerBtn");
+  var startBtn = $("startBtn");
+  var errorBox = $("setupError");
+
+  function createRow(value){
+    var row = document.createElement("div");
+    row.className = "player-row";
+    var num = document.createElement("span");
+    num.className = "player-num";
+    var input = document.createElement("input");
+    input.type = "text";
+    input.autocomplete = "off";
+    input.maxLength = 24;
+    input.value = value || "";
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-btn";
+    remove.setAttribute("aria-label","Remove this player");
+    remove.textContent = "×";
+    remove.addEventListener("click", function(){
+      row.remove();
+      refreshSetup();
+      var inputs = playersList.querySelectorAll("input");
+      if(inputs.length) inputs[inputs.length-1].focus();
+    });
+    input.addEventListener("input", refreshSetup);
+    input.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){
+        e.preventDefault();
+        var rows = playersList.querySelectorAll(".player-row");
+        var idx = Array.prototype.indexOf.call(rows, row);
+        var inputs = playersList.querySelectorAll("input");
+        if(idx === rows.length-1 && rows.length < MAX_PLAYERS && input.value.trim()){
+          addRow(""); inputs = playersList.querySelectorAll("input"); inputs[inputs.length-1].focus();
+        } else if(inputs[idx+1]){
+          inputs[idx+1].focus(); inputs[idx+1].select();
+        }
+      }
+    });
+    row.appendChild(num); row.appendChild(input); row.appendChild(remove);
+    return row;
+  }
+  function addRow(value){
+    playersList.appendChild(createRow(value));
+    refreshSetup();
+  }
+  function getNames(){
+    var inputs = playersList.querySelectorAll("input");
+    var names = [];
+    inputs.forEach(function(i){ names.push(i.value.trim()); });
+    return names;
+  }
+  function refreshSetup(){
+    var rows = playersList.querySelectorAll(".player-row");
+    rows.forEach(function(r, i){
+      r.querySelector(".player-num").textContent = String(i+1);
+      r.querySelector(".remove-btn").disabled = rows.length <= MIN_PLAYERS;
+      var inp = r.querySelector("input");
+      if(!inp.placeholder) inp.placeholder = "Player " + (i+1) + " name";
+      inp.placeholder = "Player " + (i+1) + " name";
+    });
+    var names = getNames();
+    var filled = names.filter(function(n){ return n.length>0; });
+    $("playerCountLabel").textContent = rows.length + " players";
+    $("townspersonCount").textContent = Math.max(0, rows.length-2) + " × Townspeople";
+    addBtn.disabled = rows.length >= MAX_PLAYERS;
+    addBtn.textContent = rows.length >= MAX_PLAYERS ? "Maximum 12 players" : "+ Add a player";
+
+    var err = validate(names, true);
+    if(err && filled.length){
+      errorBox.textContent = err; errorBox.classList.add("show");
+    } else {
+      errorBox.classList.remove("show");
+    }
+    startBtn.disabled = !!validate(names, false);
+    saveState(); // keep the typed names through a reload, even before the game starts
+  }
+  function validate(names, soft){
+    if(names.length < MIN_PLAYERS) return "Add at least " + MIN_PLAYERS + " players.";
+    var seen = {};
+    for(var i=0;i<names.length;i++){
+      var n = names[i];
+      if(!n){
+        if(soft) return null; // don't nag while still typing other rows
+        return "Every player needs a name — fill in player " + (i+1) + " or remove that row.";
+      }
+      var key = n.toLowerCase();
+      if(seen[key]) return "“" + n + "” is used twice — names need to be different so nobody gets confused.";
+      seen[key] = true;
+    }
+    return null;
+  }
+
+  addBtn.addEventListener("click", function(){
+    addRow("");
+    var inputs = playersList.querySelectorAll("input");
+    inputs[inputs.length-1].focus();
+  });
+
+  // Rows are created by restoreState() at the bottom: it rebuilds either
+  // the saved draft names, the saved in-progress game, or 5 fresh rows.
+
+  // ---------- Game flow ----------
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function startGame(names){
+    var roles = ["Killer","Detective"];
+    for(var i=2;i<names.length;i++) roles.push("Townsperson");
+    roles = shuffle(roles);
+    state.players = names.slice();
+    state.assignments = names.map(function(n, idx){ return { name:n, role:roles[idx], status:"waiting" }; });
+    state.current = 0;
+    showHandover();
+  }
+  function renderDots(el, current){
+    el.innerHTML = "";
+    state.players.forEach(function(_, i){
+      var s = document.createElement("span");
+      if(i < current) s.className = "done";
+      else if(i === current) s.className = "now";
+      el.appendChild(s);
+    });
+  }
+  // Status list: names + progress only — roles are never listed during the pass
+  function renderStatusList(el, markCurrent){
+    el.innerHTML = "";
+    state.assignments.forEach(function(a, i){
+      var li = document.createElement("li");
+      var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = a.name;
+      var chip = document.createElement("span");
+      if(a.status === "vanished"){ chip.className = "chip done"; chip.textContent = "Shown & vanished ✓"; }
+      else if(markCurrent && i === state.current){ chip.className = "chip next"; chip.textContent = "Next to reveal"; }
+      else { chip.className = "chip wait"; chip.textContent = "Not shown yet"; }
+      li.appendChild(nm); li.appendChild(chip);
+      el.appendChild(li);
+    });
+  }
+
+  function showHandover(){
+    var p = state.assignments[state.current];
+    $("handoverStep").textContent = "Player " + (state.current+1) + " of " + state.players.length;
+    renderDots($("handoverDots"), state.current);
+
+    // Same screen, both facts: previous role shown & vanished + who is next
+    var doneCount = 0;
+    state.assignments.forEach(function(a){ if(a.status === "vanished") doneCount++; });
+    $("handoverStatusTitle").textContent = doneCount
+      ? "So far — each role below was shown once, then vanished"
+      : "No roles shown yet";
+    if(state.current > 0){
+      var prev = state.assignments[state.current-1];
+      $("handoverPrevLine").innerHTML = "";
+      var strong = document.createElement("strong");
+      strong.textContent = "✓ " + prev.name + "'s role was shown — and has now vanished.";
+      $("handoverPrevLine").appendChild(strong);
+      $("handoverPrevLine").appendChild(document.createTextNode(" It can't be opened again. Next up is " + p.name + "."));
+    } else {
+      $("handoverPrevLine").textContent = p.name + " goes first — no role has been shown yet.";
+    }
+    renderStatusList($("handoverStatusList"), true);
+
+    // Tamper check: this player's role should still be sealed. If it was
+    // already revealed before their own handover, say so loudly.
+    var tampered = p.status !== "waiting";
+    $("handoverWarn").classList.toggle("show", tampered);
+    $("handoverMain").classList.toggle("hidden", tampered);
+    if(tampered){
+      $("handoverWarnTitle").textContent = p.name + ", your role was already revealed";
+      $("handoverWarnText").textContent = "Your role was opened and vanished before the phone reached you — someone ahead of you peeked at it. This round isn't fair anymore: restart with freshly shuffled roles.";
+    }
+    $("handoverName").textContent = p.name;
+    $("handoverBtn").textContent = "I'm " + p.name + " — continue to my role →";
+    show("handover");
+  }
+
+  // ---------- Reveal: tap Reveal, tap "I remembered it", role vanishes ----------
+  var revealZone = $("revealZone");
+  var roleReveal = $("roleReveal");
+  var phaseSealed = $("phaseSealed");
+  var phaseRole = $("phaseRole");
+  var phaseGone = $("phaseGone");
+  var roleRevealBtn = $("roleRevealBtn");
+  var memorisedBtn = $("memorisedBtn");
+  var passBtn = $("passBtn");
+  var peekRestartBtn = $("peekRestartBtn");
+
+  function showPhase(which){
+    peekPhase = which;
+    phaseSealed.classList.toggle("show", which === "sealed");
+    phaseRole.classList.toggle("show", which === "role");
+    phaseGone.classList.toggle("show", which === "gone");
+    revealZone.classList.toggle("sealed", which === "sealed");
+    roleRevealBtn.classList.toggle("show", which === "sealed");
+    memorisedBtn.classList.toggle("show", which === "role");
+    passBtn.classList.toggle("show", which === "gone");
+    peekRestartBtn.classList.remove("show");
+    saveState();
+  }
+  // The honest "shown — and vanished" screen for the player whose turn it is
+  function showHonestGone(){
+    var p = state.assignments[state.current];
+    peekTampered = false;
+    $("goneTitle").textContent = p.name + "'s role: shown — and vanished";
+    $("goneText").textContent = "Your one look is over and the role is gone for good — just like handing back a chit. If you forget mid-game, that's part of the game.";
+    $("goneWarn").classList.remove("show");             // no warning for an honest vanish — the tamper warning only appears when a role was already opened before its owner got the phone (see showPeek / showHandover)
+    passBtn.textContent = state.current === state.players.length-1
+      ? "Everyone has their role — start playing →"
+      : "Now pass the phone to " + state.assignments[state.current+1].name + " →";
+    showPhase("gone");
+  }
+  function showPeek(){
+    var p = state.assignments[state.current];
+    $("peekStep").textContent = "Player " + (state.current+1) + " of " + state.players.length;
+    renderDots($("peekDots"), state.current);
+    $("peekName").textContent = p.name + ", this is yours alone";
+    roleReveal.innerHTML = "";
+    if(p.status === "vanished"){
+      // Already opened before this player got here — flag it, don't proceed.
+      peekTampered = true;
+      $("goneTitle").textContent = p.name + "'s role was already revealed";
+      $("goneText").textContent = "This role was shown and vanished before you got the phone.";
+      $("goneWarn").classList.add("show");
+      showPhase("gone");
+      passBtn.classList.remove("show");
+      peekRestartBtn.classList.add("show");
+    } else {
+      peekTampered = false;
+      $("goneWarn").classList.remove("show");
+      showPhase("sealed");
+    }
+    show("peek");
+  }
+  function revealRole(){
+    var p = state.assignments[state.current];
+    if(p.status !== "waiting") { showPeek(); return; }  // one look only — never again
+    p.status = "revealed";                              // recorded the moment it opens
+    var info = ROLE_INFO[p.role];
+    roleReveal.className = "role-reveal " + info.cls;
+    roleReveal.innerHTML =
+      '<span class="role-tag">Your role</span>' +
+      '<div class="role-word">' + info.label + '</div>' +
+      '<p class="role-desc"></p>';
+    roleReveal.querySelector(".role-desc").textContent = info.desc;
+    showPhase("role");
+  }
+  function vanishRole(){
+    var p = state.assignments[state.current];
+    if(!p || p.status !== "revealed") return;
+    p.status = "vanished";
+    roleReveal.innerHTML = "";                          // role leaves the page entirely
+    showHonestGone();
+    passBtn.focus({preventScroll:true});
+  }
+  roleRevealBtn.addEventListener("click", revealRole);
+  memorisedBtn.addEventListener("click", function(){ vanishRole(); });
+  // If the app is backgrounded while a role is on screen, vanish it too
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) vanishRole(); });
+  window.addEventListener("blur", function(){ vanishRole(); });
+  // If the page is reloaded/closed while a role is on screen, the saved
+  // state records it as vanished — a reload never brings a role back.
+  window.addEventListener("beforeunload", function(){
+    var p = state.assignments[state.current];
+    if(p && p.status === "revealed"){
+      p.status = "vanished";
+      peekPhase = "gone";
+      peekTampered = false;
+      saveState();
+    }
+  });
+
+  $("handoverBtn").addEventListener("click", showPeek);
+  $("handoverRestartBtn").addEventListener("click", function(){ newRound(); });
+  peekRestartBtn.addEventListener("click", function(){ newRound(); });
+  passBtn.addEventListener("click", function(){
+    var p = state.assignments[state.current];
+    if(p.status !== "vanished") return;                 // can't move on before the role has vanished
+    state.current++;
+    if(state.current >= state.players.length){
+      $("confirmBox").classList.remove("show");
+      renderStatusList($("passLog"), false);
+      show("playing");
+    } else {
+      showHandover();
+    }
+  });
+
+  startBtn.addEventListener("click", function(){
+    var names = getNames();
+    var err = validate(names, false);
+    if(err){ errorBox.textContent = err; errorBox.classList.add("show"); return; }
+    startGame(names);
+  });
+
+  // ---------- Playing / reveal ----------
+  function newRound(){
+    $("confirmBox").classList.remove("show");
+    startGame(state.players);
+  }
+  function editPlayers(){
+    // Back to setup: the round in progress is abandoned, so the saved
+    // state becomes just the draft names (restored by saveState on show)
+    state.assignments = [];
+    state.current = 0;
+    // Rebuild setup rows with the same names so nothing is lost
+    playersList.innerHTML = "";
+    state.players.forEach(function(n){ playersList.appendChild(createRow(n)); });
+    if(state.players.length < MIN_PLAYERS){ while(playersList.children.length < MIN_PLAYERS) playersList.appendChild(createRow("")); }
+    refreshSetup();
+    show("setup");
+  }
+  $("newRoundBtn").addEventListener("click", newRound);
+  $("revealNewRoundBtn").addEventListener("click", newRound);
+  $("editPlayersBtn").addEventListener("click", editPlayers);
+  $("revealEditBtn").addEventListener("click", editPlayers);
+
+  function renderRevealList(){
+    var list = $("revealList");
+    list.innerHTML = "";
+    state.assignments.forEach(function(a){
+      var li = document.createElement("li");
+      var nm = document.createElement("span"); nm.className="nm"; nm.textContent = a.name;
+      var bd = document.createElement("span"); bd.className = "badge " + ROLE_INFO[a.role].badge; bd.textContent = ROLE_INFO[a.role].label;
+      li.appendChild(nm); li.appendChild(bd);
+      list.appendChild(li);
+    });
+  }
+  $("revealBtn").addEventListener("click", function(){ $("confirmBox").classList.add("show"); });
+  $("confirmCancel").addEventListener("click", function(){ $("confirmBox").classList.remove("show"); });
+  $("confirmYes").addEventListener("click", function(){
+    renderRevealList();
+    show("reveal");
+  });
+
+  // ---------- Restore after a reload ----------
+  // Rebuilds whatever was on screen when the page went away: typed names
+  // on setup, the exact handover / peek step mid-pass, the playing
+  // screen, or the end-of-round reveal. A role that was mid-reveal is
+  // restored as shown & vanished — never displayed a second time.
+  function restoreState(){
+    var saved = loadSaved();
+    var gameValid = isValidSavedGame(saved);
+    var allVanished = gameValid && saved.assignments.every(function(a){ return a.status === "vanished"; });
+
+    if(gameValid && (saved.screen === "handover" || saved.screen === "peek" || saved.screen === "playing" || saved.screen === "reveal")){
+      state.players = saved.players.slice();
+      state.assignments = saved.assignments.map(function(a){ return { name:a.name, role:a.role, status:a.status }; });
+      state.current = saved.current;
+      saveEnabled = true;
+
+      if(saved.screen === "playing" || (saved.screen === "reveal" && allVanished)){
+        if(!allVanished){
+          // Saved mid-pass but flagged playing — fall back to the pass.
+          showHandover();
+          return;
+        }
+        $("confirmBox").classList.remove("show");
+        renderStatusList($("passLog"), false);
+        if(saved.screen === "reveal"){
+          renderRevealList();
+          show("reveal");
+        } else {
+          show("playing");
+        }
+        return;
+      }
+      if(saved.screen === "handover"){
+        showHandover(); // re-checks the tamper state for the current player
+        return;
+      }
+      // screen === "peek"
+      var p = state.assignments[state.current];
+      if(saved.peekTampered){
+        showPeek(); // reproduces the tamper warning
+        return;
+      }
+      if(p.status === "revealed"){
+        // The role was on screen when the page went away: it counts as
+        // the one look. Vanish it in the saved state and land on the
+        // honest "shown — and vanished" screen so the pass can continue.
+        p.status = "vanished";
+        $("peekStep").textContent = "Player " + (state.current+1) + " of " + state.players.length;
+        renderDots($("peekDots"), state.current);
+        $("peekName").textContent = p.name + ", this is yours alone";
+        roleReveal.innerHTML = "";
+        showHonestGone();
+        show("peek");
+        passBtn.focus({preventScroll:true});
+        return;
+      }
+      if(p.status === "vanished"){
+        // Honest vanish happened, then the page reloaded before passing
+        // the phone on — land back on that same gone screen.
+        $("peekStep").textContent = "Player " + (state.current+1) + " of " + state.players.length;
+        renderDots($("peekDots"), state.current);
+        $("peekName").textContent = p.name + ", this is yours alone";
+        roleReveal.innerHTML = "";
+        showHonestGone();
+        show("peek");
+        return;
+      }
+      showHandover(); // sealed role: re-confirm whose hands the phone is in first
+      return;
+    }
+
+    // No game in progress — restore the setup draft names if there are any
+    var draft = (saved && Array.isArray(saved.draftNames) && saved.draftNames.length >= MIN_PLAYERS && saved.draftNames.length <= MAX_PLAYERS)
+      ? saved.draftNames : null;
+    if(draft){
+      draft.forEach(function(n){ playersList.appendChild(createRow(typeof n === "string" ? n : "")); });
+    } else {
+      for(var d=0; d<5; d++) playersList.appendChild(createRow(""));
+    }
+    saveEnabled = true;
+    refreshSetup();
+    show("setup");
+  }
+  restoreState();
+})();
+</script>
+</body>
+</html>

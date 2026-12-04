@@ -64,6 +64,7 @@ DESCRIPTIONS = {
     "kombat_arena": "Tekken-style 1v1 arcade fighter · 4 fighters, combos, specials & AI — best of 3",
     "mili_militia": "Explosive 2D jetpack deathmatch — fly, aim & blast 3 AI soldiers",
     "hunger_box": "Generate QR order cards for your store",
+    "wink_murder": "One-phone pass-and-play wink-and-kill party game — no chits needed",
 }
 
 # IDs used for the tab bar on the home page.
@@ -76,7 +77,7 @@ EMOJIS = {
     "Temple_Run": "🏃", "vice_city_game": "🌆", "hunter_assassin": "🗡️",
     "save_the_dog": "🐶", "shooting_game": "🔫", "snake_game": "🐍",
     "musical_chairs": "🎵", "kombat_arena": "🥊", "mili_militia": "🚁",
-    "hunger_box": "🍔",
+    "hunger_box": "🍔", "wink_murder": "😉",
 }
 
 # ---------------------------------------------------------
